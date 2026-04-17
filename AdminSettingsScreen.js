@@ -9,8 +9,7 @@ import {
   Image,
 } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
-import { LinearGradient } from "expo-linear-gradient";
-// 🌟 เพิ่มการ Import COLORS (ตรวจสอบ path ให้ถูกต้อง)
+// ตรวจสอบว่าไฟล์ theme.js มีค่า COLORS ที่ถูกต้อง
 import { COLORS } from "./theme"; 
 
 export default function AdminSettingsScreen({ setView }) {
@@ -97,29 +96,31 @@ export default function AdminSettingsScreen({ setView }) {
           </View>
         </ScrollView>
 
-        {/* --- Bottom Navigation --- */}
+        {/* --- Bottom Navigation (ปรับปรุงใหม่: ลบเมนู "จ่าย" ออกแน่นอน) --- */}
         <View style={styles.bottomNav}>
           <TouchableOpacity style={styles.navItem} onPress={() => setView("DASHBOARD")}>
             <MaterialIcons name="dashboard" size={24} color={COLORS.outline} />
             <Text style={styles.navText}>หลัก</Text>
           </TouchableOpacity>
+
           <TouchableOpacity style={styles.navItem} onPress={() => setView("COURSE")}>
             <MaterialIcons name="auto-stories" size={24} color={COLORS.outline} />
             <Text style={styles.navText}>วิชา</Text>
           </TouchableOpacity>
+
           <TouchableOpacity style={styles.navItem} onPress={() => setView("USER")}>
             <MaterialIcons name="group" size={24} color={COLORS.outline} />
             <Text style={styles.navText}>ผู้ใช้</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.navItem} onPress={() => setView("BILLING")}>
-            <MaterialIcons name="payments" size={24} color={COLORS.outline} />
-            <Text style={styles.navText}>จ่าย</Text>
-          </TouchableOpacity>
+
+          {/* เมนู จ่าย ถูกลบออกไปจากจุดนี้แล้ว */}
+
           <TouchableOpacity style={styles.navItemActive}>
             <MaterialIcons name="settings" size={24} color={COLORS.secondary} />
             <Text style={styles.navTextActive}>ตั้งค่า</Text>
           </TouchableOpacity>
         </View>
+
       </SafeAreaView>
     </View>
   );
@@ -161,8 +162,30 @@ const styles = StyleSheet.create({
   auditActionTitle: { fontSize: 13, fontWeight: "bold" },
   auditActionDesc: { fontSize: 10, color: COLORS.onSurfaceVariant },
   auditTime: { fontSize: 11, fontWeight: "bold", color: COLORS.secondary },
-  bottomNav: { position: "absolute", bottom: 0, left: 0, right: 0, flexDirection: "row", justifyContent: "space-around", alignItems: "center", backgroundColor: "rgba(255, 248, 248, 0.95)", borderTopLeftRadius: 32, borderTopRightRadius: 32, paddingBottom: 24, paddingTop: 12, elevation: 20 },
-  navItemActive: { alignItems: "center", backgroundColor: COLORS.surfaceContainer, paddingHorizontal: 16, paddingVertical: 8, borderRadius: 16 },
+  
+  // Bottom Nav
+  bottomNav: { 
+    position: "absolute", 
+    bottom: 0, 
+    left: 0, 
+    right: 0, 
+    flexDirection: "row", 
+    justifyContent: "space-around", // ใช้ space-around เพื่อกระจายตัวที่เหลือให้สมดุล
+    alignItems: "center", 
+    backgroundColor: "rgba(255, 248, 248, 0.95)", 
+    borderTopLeftRadius: 32, 
+    borderTopRightRadius: 32, 
+    paddingBottom: 24, 
+    paddingTop: 12, 
+    elevation: 20 
+  },
+  navItemActive: { 
+    alignItems: "center", 
+    backgroundColor: COLORS.surfaceContainer, 
+    paddingHorizontal: 16, 
+    paddingVertical: 8, 
+    borderRadius: 16 
+  },
   navTextActive: { fontSize: 10, fontWeight: "bold", color: COLORS.secondary, marginTop: 4 },
   navItem: { alignItems: "center", opacity: 0.7 },
   navText: { fontSize: 10, fontWeight: "bold", color: COLORS.outline, marginTop: 4 },

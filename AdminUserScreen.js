@@ -27,6 +27,7 @@ export default function AdminUserScreen({ setView }) {
   return (
     <View style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
+        {/* --- Header --- */}
         <View style={styles.header}>
           <View style={styles.headerLeft}>
             <TouchableOpacity style={styles.iconButton}>
@@ -94,18 +95,38 @@ export default function AdminUserScreen({ setView }) {
           </View>
         </ScrollView>
 
+        {/* --- Floating Action Button --- */}
         <TouchableOpacity style={styles.fabBtn} activeOpacity={0.9}>
           <LinearGradient colors={[COLORS.primary, COLORS.secondary]} style={styles.fabGradient}>
             <MaterialIcons name="person-add" size={28} color="white" />
           </LinearGradient>
         </TouchableOpacity>
 
+        {/* --- Bottom Navigation (เอาเมนู "จ่าย" ออกแล้ว) --- */}
         <View style={styles.bottomNav}>
-          <TouchableOpacity style={styles.navItem} onPress={() => setView("DASHBOARD")}><MaterialIcons name="dashboard" size={24} color={COLORS.outline} /><Text style={styles.navText}>หลัก</Text></TouchableOpacity>
-          <TouchableOpacity style={styles.navItem} onPress={() => setView("COURSE")}><MaterialIcons name="auto-stories" size={24} color={COLORS.outline} /><Text style={styles.navText}>วิชา</Text></TouchableOpacity>
-          <TouchableOpacity style={styles.navItemActive}><MaterialIcons name="group" size={24} color={COLORS.secondary} /><Text style={styles.navTextActive}>ผู้ใช้</Text></TouchableOpacity>
-          <TouchableOpacity style={styles.navItem} onPress={() => setView("BILLING")}><MaterialIcons name="payments" size={24} color={COLORS.outline} /><Text style={styles.navText}>จ่าย</Text></TouchableOpacity>
-          <TouchableOpacity style={styles.navItem} onPress={() => setView("SETTINGS")}><MaterialIcons name="settings" size={24} color={COLORS.outline} /><Text style={styles.navText}>ตั้งค่า</Text></TouchableOpacity>
+          <TouchableOpacity style={styles.navItem} onPress={() => setView("DASHBOARD")}>
+            <MaterialIcons name="dashboard" size={24} color={COLORS.outline} />
+            <Text style={styles.navText}>หลัก</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.navItem} onPress={() => setView("COURSE")}>
+            <MaterialIcons name="auto-stories" size={24} color={COLORS.outline} />
+            <Text style={styles.navText}>วิชา</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.navItemActive}>
+            <View style={styles.navIconActive}>
+              <MaterialIcons name="group" size={24} color={COLORS.secondary} />
+            </View>
+            <Text style={styles.navTextActive}>ผู้ใช้</Text>
+          </TouchableOpacity>
+
+          {/* ลบเมนู จ่าย ออกจากตรงนี้แล้ว */}
+
+          <TouchableOpacity style={styles.navItem} onPress={() => setView("SETTINGS")}>
+            <MaterialIcons name="settings" size={24} color={COLORS.outline} />
+            <Text style={styles.navText}>ตั้งค่า</Text>
+          </TouchableOpacity>
         </View>
       </SafeAreaView>
     </View>
@@ -122,9 +143,11 @@ const styles = StyleSheet.create({
   scrollContent: { padding: 20, paddingBottom: 120 },
   filterSection: { marginBottom: 24 },
   searchContainer: { flexDirection: "row", alignItems: "center", backgroundColor: COLORS.surfaceContainerLow, borderRadius: 30, paddingHorizontal: 16, height: 50, marginBottom: 16 },
+  searchIcon: { marginRight: 8 },
   searchInput: { flex: 1, fontSize: 15, color: COLORS.onSurface },
+  chipScroll: { flexDirection: "row" },
   filterChip: { flexDirection: "row", alignItems: "center", backgroundColor: COLORS.surfaceContainer, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 20, marginRight: 10 },
-  filterChipText: { fontSize: 12, fontWeight: "bold", color: COLORS.secondary },
+  filterChipText: { fontSize: 12, fontWeight: "bold", color: COLORS.secondary, marginRight: 4 },
   filterBtnPrimary: { flexDirection: "row", alignItems: "center", backgroundColor: COLORS.primary, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 20 },
   filterBtnText: { fontSize: 12, fontWeight: "bold", color: "#ffffff", marginLeft: 6 },
   userListContainer: { gap: 12 },
@@ -139,11 +162,28 @@ const styles = StyleSheet.create({
   statusText: { fontSize: 10, fontWeight: "bold" },
   pendingActions: { flexDirection: "row", gap: 8 },
   approveBtn: { width: 32, height: 32, borderRadius: 16, backgroundColor: COLORS.secondary, alignItems: "center", justifyContent: "center" },
-  rejectBtn: { width: 32, height: 32, borderRadius: 16, backgroundColor: COLORS.errorContainer, alignItems: "center", justifyContent: "center" },
+  rejectBtn: { width: 32, height: 32, borderRadius: 16, backgroundColor: "rgba(186, 26, 26, 0.1)", alignItems: "center", justifyContent: "center" },
   fabBtn: { position: "absolute", bottom: 100, right: 20, zIndex: 40, elevation: 8 },
   fabGradient: { width: 56, height: 56, borderRadius: 28, alignItems: "center", justifyContent: "center" },
-  bottomNav: { position: "absolute", bottom: 0, left: 0, right: 0, flexDirection: "row", justifyContent: "space-around", alignItems: "center", backgroundColor: "rgba(255, 248, 248, 0.95)", borderTopLeftRadius: 32, borderTopRightRadius: 32, paddingBottom: 24, paddingTop: 12, elevation: 20 },
-  navItemActive: { alignItems: "center", backgroundColor: COLORS.surfaceContainer, paddingHorizontal: 16, paddingVertical: 8, borderRadius: 16 },
+  
+  // Bottom Nav แก้ไขให้เหลือ 4 เมนู
+  bottomNav: { 
+    position: "absolute", 
+    bottom: 0, 
+    left: 0, 
+    right: 0, 
+    flexDirection: "row", 
+    justifyContent: "space-around", 
+    alignItems: "center", 
+    backgroundColor: "rgba(255, 248, 248, 0.95)", 
+    borderTopLeftRadius: 32, 
+    borderTopRightRadius: 32, 
+    paddingBottom: 24, 
+    paddingTop: 12, 
+    elevation: 20 
+  },
+  navItemActive: { alignItems: "center" },
+  navIconActive: { backgroundColor: COLORS.surfaceContainer, paddingHorizontal: 16, paddingVertical: 8, borderRadius: 16 },
   navTextActive: { fontSize: 10, fontWeight: "bold", color: COLORS.secondary, marginTop: 4 },
   navItem: { alignItems: "center", opacity: 0.7 },
   navText: { fontSize: 10, fontWeight: "bold", color: COLORS.outline, marginTop: 4 },

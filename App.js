@@ -4,7 +4,6 @@ import LoginScreen from './LoginScreen';
 import AdminDashboardScreen from './AdminDashboardScreen';
 import AdminUserScreen from './AdminUserScreen';
 import AdminCourseScreen from './AdminCourseScreen';
-import AdminBillingScreen from './AdminBillingScreen';
 import AdminSettingsScreen from './AdminSettingsScreen';
 
 export default function App() {

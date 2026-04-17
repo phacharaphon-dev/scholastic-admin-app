@@ -11,7 +11,7 @@ import {
 } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
-// 🌟 1. เพิ่มการ Import COLORS
+// 🌟 นำเข้า COLORS จากไฟล์ theme
 import { COLORS } from "./theme"; 
 
 export default function AdminCourseScreen({ setView }) {
@@ -106,24 +106,27 @@ export default function AdminCourseScreen({ setView }) {
           </View>
         </ScrollView>
 
-        {/* Bottom Nav */}
+        {/* Bottom Nav (เอาเมนู "จ่าย" ออกแล้ว) */}
         <View style={styles.bottomNav}>
           <TouchableOpacity style={styles.navItem} onPress={() => setView("DASHBOARD")}>
             <MaterialIcons name="dashboard" size={24} color={COLORS.outline} />
             <Text style={styles.navText}>หลัก</Text>
           </TouchableOpacity>
+          
           <TouchableOpacity style={styles.navItemActive}>
-            <MaterialIcons name="auto-stories" size={24} color={COLORS.secondary} />
+            <View style={styles.navIconActive}>
+              <MaterialIcons name="auto-stories" size={24} color={COLORS.secondary} />
+            </View>
             <Text style={styles.navTextActive}>วิชา</Text>
           </TouchableOpacity>
+          
           <TouchableOpacity style={styles.navItem} onPress={() => setView("USER")}>
             <MaterialIcons name="group" size={24} color={COLORS.outline} />
             <Text style={styles.navText}>ผู้ใช้</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.navItem} onPress={() => setView("BILLING")}>
-            <MaterialIcons name="payments" size={24} color={COLORS.outline} />
-            <Text style={styles.navText}>จ่าย</Text>
-          </TouchableOpacity>
+
+          {/* เมนู "จ่าย" (BILLING) ถูกลบออกไปจากจุดนี้แล้ว */}
+
           <TouchableOpacity style={styles.navItem} onPress={() => setView("SETTINGS")}>
             <MaterialIcons name="settings" size={24} color={COLORS.outline} />
             <Text style={styles.navText}>ตั้งค่า</Text>
@@ -147,6 +150,7 @@ const styles = StyleSheet.create({
   heroTitle: { fontSize: 32, fontWeight: "900", color: COLORS.onSurface, marginBottom: 8 },
   heroDesc: { fontSize: 14, color: COLORS.onSurfaceVariant, lineHeight: 22, marginBottom: 24 },
   searchContainer: { flexDirection: "row", alignItems: "center", backgroundColor: "white", borderRadius: 16, paddingHorizontal: 16, height: 56, elevation: 1 },
+  searchIcon: { marginRight: 8 },
   searchInput: { flex: 1, fontSize: 16, color: COLORS.onSurface },
   courseGrid: { gap: 16 },
   courseCard: { backgroundColor: "white", borderRadius: 16, padding: 20, borderWidth: 1, borderColor: "rgba(214, 194, 196, 0.3)", elevation: 1 },
@@ -165,8 +169,25 @@ const styles = StyleSheet.create({
   priceText: { fontSize: 14, fontWeight: "bold", color: COLORS.secondary },
   statusBadge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 6 },
   statusText: { fontSize: 10, fontWeight: "bold" },
-  bottomNav: { position: "absolute", bottom: 0, left: 0, right: 0, flexDirection: "row", justifyContent: "space-around", alignItems: "center", backgroundColor: "rgba(255, 248, 248, 0.95)", borderTopLeftRadius: 32, borderTopRightRadius: 32, paddingBottom: 24, paddingTop: 12, elevation: 20 },
-  navItemActive: { alignItems: "center", backgroundColor: COLORS.surfaceContainer, paddingHorizontal: 16, paddingVertical: 8, borderRadius: 16 },
+  
+  // Bottom Navigation 
+  bottomNav: { 
+    position: "absolute", 
+    bottom: 0, 
+    left: 0, 
+    right: 0, 
+    flexDirection: "row", 
+    justifyContent: "space-around", 
+    alignItems: "center", 
+    backgroundColor: "rgba(255, 248, 248, 0.95)", 
+    borderTopLeftRadius: 32, 
+    borderTopRightRadius: 32, 
+    paddingBottom: 24, 
+    paddingTop: 12, 
+    elevation: 20 
+  },
+  navItemActive: { alignItems: "center" },
+  navIconActive: { backgroundColor: COLORS.surfaceContainer, paddingHorizontal: 16, paddingVertical: 8, borderRadius: 16, marginBottom: 2 },
   navTextActive: { fontSize: 10, fontWeight: "bold", color: COLORS.secondary, marginTop: 4 },
   navItem: { alignItems: "center", opacity: 0.7 },
   navText: { fontSize: 10, fontWeight: "bold", color: COLORS.outline, marginTop: 4 },

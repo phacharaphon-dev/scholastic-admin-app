@@ -12,8 +12,7 @@ import {
   StatusBar
 } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
-import { LinearGradient } from "expo-linear-gradient";
-import { COLORS } from "./theme"; // ดึงค่าสีจากไฟล์ theme.js ที่คุณสร้างไว้
+import { COLORS } from "./theme"; 
 
 const { width } = Dimensions.get("window");
 
@@ -47,36 +46,12 @@ export default function AdminDashboardScreen({ setView }) {
           showsVerticalScrollIndicator={false}
         >
           
-          {/* --- Compact Key Metrics (3 คอลัมน์) --- */}
-          <View style={styles.metricsGrid}>
-            <View style={styles.metricCard}>
-              <Text style={styles.metricLabel}>วันนี้</Text>
-              <Text style={[styles.metricValue, { color: COLORS.secondary }]}>42</Text>
-              <View style={styles.trendRow}>
-                <MaterialIcons name="trending-up" size={12} color="#16a34a" />
-                <Text style={styles.trendText}>+12%</Text>
-              </View>
-            </View>
-
-            <View style={styles.metricCard}>
-              <Text style={styles.metricLabel}>รายได้ (ล้าน)</Text>
-              <Text style={styles.metricValue}>0.84</Text>
-              <Text style={styles.metricSubLabel}>เป้าสัปดาห์</Text>
-            </View>
-
-            <View style={styles.metricCard}>
-              <Text style={styles.metricLabel}>รออนุมัติ</Text>
-              <Text style={[styles.metricValue, { color: COLORS.primary }]}>5</Text>
-              <Text style={styles.metricSubLabel}>รายการ</Text>
-            </View>
-          </View>
-
-          {/* --- Shortcut Menu Grid (เมนูทางลัด) --- */}
+          {/* --- Shortcut Menu Grid (เอาการชำระเงินออกแล้ว) --- */}
           <View style={styles.shortcutSection}>
             <Text style={styles.sectionTitle}>เมนูทางลัด</Text>
             <View style={styles.shortcutGrid}>
               
-              {/* ปุ่มที่ 1: จัดการการลงทะเบียน */}
+              {/* 1. จัดการการลงทะเบียน */}
               <TouchableOpacity 
                 style={styles.actionCardPrimary} 
                 onPress={() => setView("USER")}
@@ -90,7 +65,7 @@ export default function AdminDashboardScreen({ setView }) {
                 </View>
               </TouchableOpacity>
 
-              {/* ปุ่มที่ 2: จัดการรายชื่อนักศึกษา */}
+              {/* 2. จัดการรายชื่อนักศึกษา */}
               <TouchableOpacity style={styles.actionCardSecondary} onPress={() => setView("USER")}>
                 <View style={styles.iconBoxSecondary}>
                   <MaterialIcons name="group" size={24} color={COLORS.secondary} />
@@ -101,32 +76,24 @@ export default function AdminDashboardScreen({ setView }) {
                 </View>
               </TouchableOpacity>
 
-              {/* ปุ่มที่ 3: จัดการรายวิชา */}
-              <TouchableOpacity style={styles.actionCardSecondary} onPress={() => setView("COURSE")}>
+              {/* 3. จัดการรายวิชา (ปรับเป็นแถวยาวเพื่อให้ดูสวยงาม) */}
+              <TouchableOpacity 
+                style={[styles.actionCardSecondary, { width: width - 48 }]} 
+                onPress={() => setView("COURSE")}
+              >
                 <View style={styles.iconBoxSecondary}>
                   <MaterialIcons name="auto-stories" size={24} color={COLORS.secondary} />
                 </View>
                 <View>
-                  <Text style={styles.actionTitleSecondary}>จัดการ{"\n"}รายวิชา</Text>
-                  <Text style={styles.actionDescSecondary}>หลักสูตร & ตาราง</Text>
-                </View>
-              </TouchableOpacity>
-
-              {/* ปุ่มที่ 4: การชำระเงิน */}
-              <TouchableOpacity style={styles.actionCardSecondary} onPress={() => setView("BILLING")}>
-                <View style={styles.iconBoxSecondary}>
-                  <MaterialIcons name="payments" size={24} color={COLORS.secondary} />
-                </View>
-                <View>
-                  <Text style={styles.actionTitleSecondary}>การชำระเงิน</Text>
-                  <Text style={styles.actionDescSecondary}>ประวัติ & สลิป</Text>
+                  <Text style={styles.actionTitleSecondary}>จัดการรายวิชา</Text>
+                  <Text style={styles.actionDescSecondary}>หลักสูตร & ตารางเรียนทั้งหมดในระบบ</Text>
                 </View>
               </TouchableOpacity>
 
             </View>
           </View>
 
-          {/* --- System Activity (สถานะระบบ) --- */}
+          {/* --- System Activity --- */}
           <View style={styles.systemStatus}>
             <View style={styles.statusLeft}>
               <View style={styles.pingWrapper}>
@@ -159,11 +126,6 @@ export default function AdminDashboardScreen({ setView }) {
             <Text style={styles.navText}>ผู้ใช้</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.navItem} onPress={() => setView("BILLING")}>
-            <MaterialIcons name="payments" size={24} color={COLORS.outline} />
-            <Text style={styles.navText}>จ่าย</Text>
-          </TouchableOpacity>
-
           <TouchableOpacity style={styles.navItem} onPress={() => setView("SETTINGS")}>
             <MaterialIcons name="settings" size={24} color={COLORS.outline} />
             <Text style={styles.navText}>ตั้งค่า</Text>
@@ -194,24 +156,6 @@ const styles = StyleSheet.create({
   profilePic: { width: "100%", height: "100%" },
 
   scrollContent: { paddingHorizontal: 24, paddingTop: 8, paddingBottom: 120 },
-
-  // Metrics
-  metricsGrid: { flexDirection: "row", gap: 10, marginBottom: 24 },
-  metricCard: {
-    flex: 1,
-    backgroundColor: "rgba(255, 255, 255, 0.7)",
-    padding: 12,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.5)",
-    alignItems: "center",
-    elevation: 2,
-  },
-  metricLabel: { fontSize: 9, fontWeight: "bold", color: COLORS.onSurfaceVariant, marginBottom: 4 },
-  metricValue: { fontSize: 22, fontWeight: "900", color: COLORS.onSurface },
-  trendRow: { flexDirection: "row", alignItems: "center", gap: 2, marginTop: 4 },
-  trendText: { fontSize: 8, fontWeight: "bold", color: "#16a34a" },
-  metricSubLabel: { fontSize: 8, color: "rgba(81, 67, 69, 0.6)", marginTop: 4 },
 
   // Shortcut Menu
   shortcutSection: { marginBottom: 24 },
